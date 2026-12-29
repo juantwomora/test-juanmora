@@ -56,7 +56,7 @@ trap 'err "error $? at tick.sh:$LINENO: $BASH_COMMAND"; alarm "tick.sh failed mi
 put() { printf '%s\n' "$2" >"$1.tmp.$$" && mv "$1.tmp.$$" "$1"; } # file content, written as tmp+mv
 
 slots() { # prints "key<TAB>slot": epoch of the latest cron time ≤ NOW (in FACTORY_TZ, searching back 8 days)
-	python3 -I - "$NOW" "$TZ_" "$TABLE" <<'PY'
+	python3 - "$NOW" "$TZ_" "$TABLE" <<'PY'
 import sys, datetime, zoneinfo
 now, tz = int(sys.argv[1]), zoneinfo.ZoneInfo(sys.argv[2])
 def field(s, lo, hi):
